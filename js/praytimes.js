@@ -17,7 +17,8 @@ const diff = (a, b) => fixHour(b - a);
 
 // fajr / isha: sun angle below horizon (degrees) or "N min" after maghrib.
 export const METHODS = {
-  uzbekistan: { fajr: 15, isha: 15, asr: "hanafi" },
+  // Calibrated against the official Tashkent calendar (namozvaqti.uz, 3 months): max error ≤2–3 min.
+  uzbekistan: { fajr: 15.5, isha: 15, asr: "hanafi", dhuhrMin: 5 },
   mwl: { fajr: 18, isha: 17, asr: "standard" },
   isna: { fajr: 15, isha: 15, asr: "standard" },
   egypt: { fajr: 19.5, isha: 17.5, asr: "standard" },
@@ -97,7 +98,7 @@ export function computeTimes(date, lat, lng, opts = {}) {
     if (isNaN(tm.isha) || diff(tm.sunset, tm.isha) > ishaPortion) tm.isha = tm.sunset + ishaPortion;
   }
   // Common precaution minutes (ehtiyot): dhuhr a little after zenith, maghrib after sunset.
-  tm.dhuhr += 3 / 60;
+  tm.dhuhr += (m.dhuhrMin ?? 3) / 60;
   if (typeof m.maghrib !== "number") tm.maghrib += 2 / 60;
 
   const base = Date.UTC(date.y, date.m - 1, date.d);
