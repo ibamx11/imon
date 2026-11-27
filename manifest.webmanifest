@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Imon — namoz vaqtlari, Qibla, masjidlar",
+  "short_name": "Imon",
+  "description": "Namoz vaqtlari, Qibla kompasi, yaqin masjidlar, hijriy taqvim, tasbeh, Allohning 99 ismi. RU / EN / UZ.",
+  "start_url": "/#prayer",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#03100f",
+  "theme_color": "#05181a",
+  "categories": ["lifestyle", "education", "utilities"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Qibla", "url": "/#qibla" },
+    { "name": "Masjidlar / Мечети", "url": "/#mosques" },
+    { "name": "Tasbeh", "url": "/#tasbih" }
+  ]
+}

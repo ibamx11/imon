@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Imon — namoz vaqtlari, Qibla, masjidlar</title>
+  <meta name="description" content="Namoz vaqtlari, jonli Qibla kompasi, yaqin masjidlar xaritasi, hijriy taqvim, tasbeh va Allohning 99 ismi. Время намаза, кибла, мечети рядом. Prayer times, Qibla, mosques.">
+  <meta name="theme-color" content="#05181a">
+  <meta property="og:title" content="Imon — namoz vaqtlari, Qibla, masjidlar">
+  <meta property="og:description" content="Namoz vaqtlari · Qibla kompasi · Yaqin masjidlar · Hijriy taqvim · Tasbeh">
+  <meta property="og:image" content="/icons/icon-512.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Imon">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="pattern" aria-hidden="true"></div>
+  <div class="moon-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#prayer" aria-label="Imon">
+      <svg class="logo" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7dc95"/><stop offset="1" stop-color="#c8953a"/></linearGradient>
+          <mask id="crescent-m"><rect width="40" height="40" fill="#fff"/><circle cx="25" cy="15" r="12" fill="#000"/></mask>
+        </defs>
+        <circle cx="19" cy="20" r="15" fill="url(#lg-gold)" mask="url(#crescent-m)"/>
+        <path d="M27 9.5l1.4 2.9 3.2.4-2.3 2.2.6 3.1-2.9-1.5-2.9 1.5.6-3.1-2.3-2.2 3.2-.4z" fill="url(#lg-gold)"/>
+      </svg>
+      <span class="brand-text"><b>Imon</b><small data-i18n="appTagline"></small></span>
+    </a>
+    <div class="top-actions">
+      <button class="loc-chip" id="locBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+        <span id="locName">…</span>
+      </button>
+      <button class="icon-btn lang-btn" id="langBtn" type="button" aria-label="Language">UZ</button>
+      <button class="icon-btn" id="settingsBtn" type="button" data-i18n-title="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app">
+    <!-- ============ PRAYER ============ -->
+    <section class="page" id="page-prayer" data-page="prayer">
+      <div class="prayer-grid">
+        <div class="card hero">
+          <div class="hero-dates"><span id="gDate"></span><span class="sep">✦</span><span id="hDate"></span></div>
+          <div class="hero-ar" id="hDateAr" dir="rtl"></div>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 240 240" aria-hidden="true">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d98b"/><stop offset=".55" stop-color="#2fd3a4"/><stop offset="1" stop-color="#0e9f7e"/></linearGradient>
+              </defs>
+              <circle class="ring-track" cx="120" cy="120" r="104"/>
+              <circle class="ring-ticks" cx="120" cy="120" r="114"/>
+              <circle class="ring-fg" id="ringFg" cx="120" cy="120" r="104" pathLength="1000"/>
+              <circle class="ring-dot" id="ringDot" cx="224" cy="120" r="6"/>
+            </svg>
+            <div class="ring-center">
+              <div class="next-label" data-i18n="nextPrayer"></div>
+              <div class="next-name" id="nextName">—</div>
+              <div class="next-ar" id="nextAr" dir="rtl"></div>
+              <div class="countdown" id="countdown">--:--:--</div>
+              <div class="next-time" id="nextTime"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card times-card">
+          <div class="card-head"><h2 data-i18n="todayTimes"></h2><span class="pill" id="todayPill"></span></div>
+          <div class="sunpath"><svg id="sunArc" viewBox="0 0 360 120" aria-hidden="true"></svg></div>
+          <ul class="times" id="timesList"></ul>
+          <button class="method-line" id="methodLine" type="button"></button>
+        </div>
+
+        <div class="card ramadan-card" id="ramadanCard"></div>
+
+        <div class="card">
+          <div class="card-head"><h2 data-i18n="events"></h2></div>
+          <ul class="events" id="eventsList"></ul>
+        </div>
+
+        <div class="card cal-card">
+          <div class="cal-head">
+            <button class="icon-btn sm" id="calPrev" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+            <div class="cal-title"><h2 id="calTitle"></h2><small id="calSub"></small></div>
+            <button class="icon-btn sm" id="calNext" type="button" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+        </div>
+      </div>
+      <p class="footnote" data-i18n="footer"></p>
+    </section>
+
+    <!-- ============ QIBLA ============ -->
+    <section class="page" id="page-qibla" data-page="qibla" hidden>
+      <div class="qibla-grid">
+        <div class="card compass-card">
+          <h2 data-i18n="qiblaTitle"></h2>
+          <div class="compass" id="compass">
+            <div class="compass-halo"></div>
+            <svg class="dial" id="dial" viewBox="0 0 300 300" aria-hidden="true">
+              <defs>
+                <radialGradient id="dialBg" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#103a35"/><stop offset="1" stop-color="#061a1a"/></radialGradient>
+                <linearGradient id="needleGrad" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#19c39a" stop-opacity="0"/><stop offset="1" stop-color="#f3d383"/></linearGradient>
+              </defs>
+              <circle cx="150" cy="150" r="146" fill="url(#dialBg)" stroke="rgba(232,198,117,.35)" stroke-width="1.5"/>
+              <g id="dialTicks"></g>
+              <g class="cardinals" font-family="Manrope" font-weight="800" text-anchor="middle">
+                <text x="150" y="52" class="north">N</text><text x="252" y="157">E</text><text x="150" y="260">S</text><text x="48" y="157">W</text>
+              </g>
+              <g id="qNeedle">
+                <line x1="150" y1="150" x2="150" y2="62" stroke="url(#needleGrad)" stroke-width="4" stroke-linecap="round"/>
+                <g transform="translate(150 40)" class="kaaba">
+                  <circle r="19" fill="#05181a" stroke="#f3d383" stroke-width="2"/>
+                  <rect x="-9" y="-9" width="18" height="18" rx="1.5" fill="#111"/>
+                  <rect x="-9" y="-4.5" width="18" height="3.2" fill="#e8c675"/>
+                  <rect x="2.5" y="1" width="3.5" height="8" fill="#c8953a" opacity=".85"/>
+                </g>
+              </g>
+              <circle cx="150" cy="150" r="7" fill="#e8c675"/>
+              <circle cx="150" cy="150" r="3" fill="#05181a"/>
+            </svg>
+            <div class="pointer" aria-hidden="true"></div>
+          </div>
+          <div class="qibla-status" id="qStatus" aria-live="polite"></div>
+          <button class="btn primary" id="qStart" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>
+            <span data-i18n="qiblaStart"></span>
+          </button>
+          <p class="hint" id="qHint"></p>
+        </div>
+        <div class="qibla-side">
+          <div class="stats">
+            <div class="stat"><span data-i18n="bearing"></span><b id="qBearing">—</b><small data-i18n="fromNorth"></small></div>
+            <div class="stat"><span data-i18n="distanceMecca"></span><b id="qDist">—</b><small id="qFrom"></small></div>
+            <div class="stat"><span data-i18n="heading"></span><b id="qHeading">—</b><small id="qAcc"></small></div>
+          </div>
+          <div class="card map-card">
+            <div class="card-head"><h2 data-i18n="qiblaMap"></h2></div>
+            <div class="map" id="qMap"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MOSQUES ============ -->
+    <section class="page" id="page-mosques" data-page="mosques" hidden>
+      <div class="mosque-grid">
+        <div class="card map-card">
+          <div class="map tall" id="mMap"></div>
+          <div class="map-tools">
+            <span class="muted" data-i18n="radius"></span>
+            <div class="chips" id="radiusChips"></div>
+          </div>
+        </div>
+        <div class="card list-card">
+          <div class="card-head"><h2 data-i18n="mosquesTitle"></h2><span class="pill" id="mCount"></span></div>
+          <ul class="mosque-list" id="mList"></ul>
+          <p class="footnote small" data-i18n="dataOsm"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TASBIH ============ -->
+    <section class="page" id="page-tasbih" data-page="tasbih" hidden>
+      <div class="chips scroll" id="dhikrChips"></div>
+      <div class="card tasbih-card">
+        <div class="dhikr-ar" id="dAr" dir="rtl"></div>
+        <div class="dhikr-tr" id="dTr"></div>
+        <div class="dhikr-mean" id="dMean"></div>
+        <button class="tasbih-btn" id="tBtn" type="button">
+          <svg viewBox="0 0 260 260" aria-hidden="true">
+            <circle class="t-track" cx="130" cy="130" r="118"/>
+            <circle class="t-fg" id="tRing" cx="130" cy="130" r="118" pathLength="1000"/>
+            <g id="tBeads"></g>
+          </svg>
+          <span class="t-inner">
+            <span class="t-count" id="tCount">0</span>
+            <span class="t-target" id="tTarget">/ 33</span>
+            <span class="t-tap" data-i18n="tapToCount"></span>
+          </span>
+        </button>
+        <div class="t-row">
+          <span class="muted" data-i18n="target"></span>
+          <div class="chips" id="targetChips"></div>
+        </div>
+        <div class="t-row stats-row">
+          <div><small data-i18n="round"></small><b id="tRound">0</b></div>
+          <div><small data-i18n="total"></small><b id="tTotal">0</b></div>
+          <button class="btn ghost" id="tVibe" type="button" aria-pressed="true"><span data-i18n="vibration"></span></button>
+          <button class="btn ghost" id="tReset" type="button" data-i18n="reset"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ NAMES ============ -->
+    <section class="page" id="page-names" data-page="names" hidden>
+      <div class="card names-head">
+        <div class="allah-cal" dir="rtl">ٱللَّٰه</div>
+        <h2 data-i18n="namesTitle"></h2>
+        <p class="quote" data-i18n="namesNote"></p>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" id="nSearch" data-i18n-ph="namesSearch" autocomplete="off">
+        </label>
+      </div>
+      <div class="names-grid" id="nGrid"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar">
+    <a href="#prayer" data-tab="prayer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg><span data-i18n="tabPrayer"></span></a>
+    <a href="#qibla" data-tab="qibla"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="tabQibla"></span></a>
+    <a href="#mosques" data-tab="mosques"><svg viewBox="0 0 24 24"><path d="M2 21h20M4.5 21V9.5M4.5 9.5 4.5 6M19.5 21V9.5M19.5 9.5V6M7.5 21v-6a4.5 4.5 0 0 1 9 0v6M12 10.5V7.5M10.5 21v-2.5a1.5 1.5 0 0 1 3 0V21"/></svg><span data-i18n="tabMosques"></span></a>
+    <a href="#tasbih" data-tab="tasbih"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><path d="M12 19v3.5M10.5 22.5h3"/></svg><span data-i18n="tabTasbih"></span></a>
+    <a href="#names" data-tab="names"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 3.8 4.4-1.1-1.1 4.4 3.8 2.4-3.8 2.4 1.1 4.4-4.4-1.1L12 21.5l-2.4-3.8-4.4 1.1 1.1-4.4L2.5 12l3.8-2.4-1.1-4.4 4.4 1.1z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="tabNames"></span></a>
+    <span class="tab-indicator" id="tabIndicator"></span>
+  </nav>
+
+  <!-- Settings sheet -->
+  <div class="sheet" id="settingsSheet" role="dialog" aria-modal="true" aria-labelledby="settingsTitle" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head"><h2 id="settingsTitle" data-i18n="settings"></h2><button class="icon-btn sm" data-close type="button" data-i18n-title="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <div class="field"><label data-i18n="language"></label><div class="seg" id="langSeg"><button data-lang="uz" type="button">O'zbek</button><button data-lang="ru" type="button">Русский</button><button data-lang="en" type="button">English</button></div></div>
+      <div class="field"><label for="methodSel" data-i18n="method"></label><select id="methodSel"></select></div>
+      <div class="field"><label for="asrSel" data-i18n="asrMethod"></label><select id="asrSel"><option value="hanafi" data-i18n="hanafi"></option><option value="standard" data-i18n="standard"></option></select></div>
+      <div class="field">
+        <div class="switch-row"><div><label data-i18n="notifications"></label><small data-i18n="notifyHint"></small></div><label class="switch"><input type="checkbox" id="notifyChk"><span></span></label></div>
+        <div class="switch-row"><div><label data-i18n="reminderBefore"></label></div><label class="switch"><input type="checkbox" id="preChk"><span></span></label></div>
+        <div class="switch-row"><div><label data-i18n="sound"></label></div><label class="switch"><input type="checkbox" id="soundChk"><span></span></label></div>
+        <button class="btn ghost sm" id="testNotify" type="button" data-i18n="testNotify"></button>
+      </div>
+      <button class="btn primary wide" id="installBtn" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="install"></span></button>
+    </div>
+  </div>
+
+  <!-- Location sheet -->
+  <div class="sheet" id="locSheet" role="dialog" aria-modal="true" aria-labelledby="locTitle" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head"><h2 id="locTitle" data-i18n="location"></h2><button class="icon-btn sm" data-close type="button" data-i18n-title="close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <button class="btn primary wide" id="gpsBtn" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="7"/></svg><span data-i18n="useMyLocation"></span></button>
+      <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="citySearch" data-i18n-ph="searchCity" autocomplete="off"></label>
+      <ul class="city-list" id="cityList"></ul>
+    </div>
+  </div>
+
+  <!-- Name detail -->
+  <div class="sheet" id="nameSheet" role="dialog" aria-modal="true" hidden>
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet-panel name-detail" id="nameDetail"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
