@@ -2,7 +2,7 @@
 
 PWA for Muslims: prayer times, a live Qibla compass, nearby mosques, Hijri calendar, tasbih and the 99 Names of Allah. Languages: O'zbek (lotin), Русский, English.
 
-Live: https://imon-beige.vercel.app
+Live: https://imon-namoz.vercel.app
 
 ## Features
 - **Prayer times** calculated on the device (no API): 9 methods, default — Muslim Board of Uzbekistan (15°/15°, Hanafi Asr). Countdown ring, sun path, Friday shows Jumu'ah.
