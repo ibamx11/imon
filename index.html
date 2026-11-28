@@ -81,7 +81,7 @@
         </div>
 
         <div class="card times-card">
-          <div class="card-head"><h2 data-i18n="todayTimes"></h2><span class="pill" id="todayPill"></span></div>
+          <div class="card-head"><h2 data-i18n="todayTimes"></h2><div class="head-actions"><span class="pill" id="todayPill"></span><button class="icon-btn sm" id="shareTimes" type="button" data-i18n-title="shareTimes"><svg viewBox="0 0 24 24"><circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/></svg></button></div></div>
           <div class="sunpath"><svg id="sunArc" viewBox="0 0 360 120" aria-hidden="true"></svg></div>
           <ul class="times" id="timesList"></ul>
           <button class="method-line" id="methodLine" type="button"></button>
@@ -209,7 +209,63 @@
     </section>
 
     <!-- ============ NAMES ============ -->
+    <!-- ============ MORE (hub) ============ -->
+    <section class="page" id="page-more" data-page="more" hidden>
+      <h1 class="page-title" data-i18n="moreTitle"></h1>
+      <div class="tiles" id="moreGrid"></div>
+    </section>
+
+    <!-- ============ TRACKER ============ -->
+    <section class="page" id="page-tracker" data-page="tracker" hidden>
+      <a class="back" href="#more"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="back"></span></a>
+      <h1 class="page-title" data-i18n="trackerTitle"></h1>
+      <div class="stats">
+        <div class="stat"><span>🔥</span><b id="trkStreak">0</b><small data-i18n="streak"></small></div>
+        <div class="stat"><span data-i18n="today"></span><b id="trkToday">0/5</b><small data-i18n="prayed"></small></div>
+        <div class="stat"><span data-i18n="thisWeek"></span><b id="trkWeek">0%</b><small>35</small></div>
+      </div>
+      <div class="card"><div class="trk-grid" id="trkGrid"></div></div>
+      <div class="card">
+        <div class="card-head"><h2 data-i18n="qaza"></h2><span class="pill"><span data-i18n="qazaTotal"></span>: <b id="qazaTotal">0</b></span></div>
+        <p class="hint left" data-i18n="qazaHint"></p>
+        <div id="qazaList"></div>
+      </div>
+    </section>
+
+    <!-- ============ MONTH ============ -->
+    <section class="page" id="page-month" data-page="month" hidden>
+      <a class="back" href="#more"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="back"></span></a>
+      <div class="card month-card">
+        <div class="cal-head">
+          <button class="icon-btn sm" id="monPrev" type="button" aria-label="Previous month"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="cal-title"><h2 id="monTitle"></h2><small id="monSub"></small></div>
+          <button class="icon-btn sm" id="monNext" type="button" aria-label="Next month"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <div class="table-wrap"><table class="mon-table" id="monTable"></table></div>
+        <button class="btn ghost sm print-btn" id="monPrint" type="button"><svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg><span data-i18n="print"></span></button>
+      </div>
+    </section>
+
+    <!-- ============ DUAS ============ -->
+    <section class="page" id="page-duas" data-page="duas" hidden>
+      <a class="back" href="#more"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="back"></span></a>
+      <h1 class="page-title" data-i18n="duasTitle"></h1>
+      <div class="chips scroll" id="duaChips"></div>
+      <div class="dua-list" id="duaList"></div>
+    </section>
+
+    <!-- ============ ZAKAT ============ -->
+    <section class="page" id="page-zakat" data-page="zakat" hidden>
+      <a class="back" href="#more"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="back"></span></a>
+      <h1 class="page-title" data-i18n="zakatTitle"></h1>
+      <div class="zakat-grid">
+        <div class="card"><div id="zakatForm"></div></div>
+        <div class="card zakat-res"><div id="zakatResult"></div><p class="hint left" data-i18n="z_note"></p></div>
+      </div>
+    </section>
+
     <section class="page" id="page-names" data-page="names" hidden>
+      <a class="back" href="#more"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg><span data-i18n="back"></span></a>
       <div class="card names-head">
         <div class="allah-cal" dir="rtl">ٱللَّٰه</div>
         <h2 data-i18n="namesTitle"></h2>
@@ -228,7 +284,7 @@
     <a href="#qibla" data-tab="qibla"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span data-i18n="tabQibla"></span></a>
     <a href="#mosques" data-tab="mosques"><svg viewBox="0 0 24 24"><path d="M2 21h20M4.5 21V9.5M4.5 9.5 4.5 6M19.5 21V9.5M19.5 9.5V6M7.5 21v-6a4.5 4.5 0 0 1 9 0v6M12 10.5V7.5M10.5 21v-2.5a1.5 1.5 0 0 1 3 0V21"/></svg><span data-i18n="tabMosques"></span></a>
     <a href="#tasbih" data-tab="tasbih"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><path d="M12 19v3.5M10.5 22.5h3"/></svg><span data-i18n="tabTasbih"></span></a>
-    <a href="#names" data-tab="names"><svg viewBox="0 0 24 24"><path d="M12 2.5l2.4 3.8 4.4-1.1-1.1 4.4 3.8 2.4-3.8 2.4 1.1 4.4-4.4-1.1L12 21.5l-2.4-3.8-4.4 1.1 1.1-4.4L2.5 12l3.8-2.4-1.1-4.4 4.4 1.1z"/><circle cx="12" cy="12" r="3"/></svg><span data-i18n="tabNames"></span></a>
+    <a href="#more" data-tab="more"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><path d="M17 13.5l1.1 2.2 2.4.3-1.8 1.7.5 2.4L17 19l-2.2 1.1.5-2.4-1.8-1.7 2.4-.3z"/></svg><span data-i18n="tabMore"></span></a>
     <span class="tab-indicator" id="tabIndicator"></span>
   </nav>
 
@@ -246,6 +302,11 @@
         <div class="switch-row"><div><label data-i18n="reminderBefore"></label></div><label class="switch"><input type="checkbox" id="preChk"><span></span></label></div>
         <div class="switch-row"><div><label data-i18n="sound"></label></div><label class="switch"><input type="checkbox" id="soundChk"><span></span></label></div>
         <button class="btn ghost sm" id="testNotify" type="button" data-i18n="testNotify"></button>
+      </div>
+      <div class="field">
+        <label data-i18n="adjustments"></label>
+        <small class="muted small-hint" data-i18n="adjHint"></small>
+        <div class="adj-list" id="adjList"></div>
       </div>
       <button class="btn primary wide" id="installBtn" type="button" hidden><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="install"></span></button>
     </div>

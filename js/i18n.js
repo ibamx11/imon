@@ -1,4 +1,5 @@
 // UI strings: Uzbek (Latin), Russian, English.
+import { EXTRA } from "./i18n-extra.js";
 export const LANGS = ["uz", "ru", "en"];
 export const LOCALES = { uz: "uz-Latn-UZ", ru: "ru-RU", en: "en-GB" };
 
@@ -123,6 +124,8 @@ export const HIJRI_MONTHS = {
 };
 export const HIJRI_MONTHS_AR = ["مُحَرَّم", "صَفَر", "رَبِيع الأَوَّل", "رَبِيع الآخِر", "جُمَادَى الأُولَى", "جُمَادَى الآخِرَة", "رَجَب", "شَعْبَان", "رَمَضَان", "شَوَّال", "ذُو القَعْدَة", "ذُو الحِجَّة"];
 export const PRAYER_AR = { fajr: "الفجر", sunrise: "الشروق", dhuhr: "الظهر", asr: "العصر", maghrib: "المغرب", isha: "العشاء" };
+
+for (const l of LANGS) Object.assign(S[l], EXTRA[l]);
 
 let lang = "uz";
 export function setLang(l) { lang = LANGS.includes(l) ? l : "uz"; document.documentElement.lang = lang; }

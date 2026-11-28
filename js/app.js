@@ -8,8 +8,10 @@ import { initQibla, renderQibla, showPage as showQibla } from "./qibla.js";
 import { initMosques, renderMosques } from "./mosques.js";
 import { initTasbih, renderTasbih } from "./tasbih.js";
 import { initNames, renderNames } from "./names.js";
+import { initMore, renderMore, renderTracker, renderMonth, renderDuas, renderZakat, shareToday } from "./more.js";
 
-const PAGES = ["prayer", "qibla", "mosques", "tasbih", "names"];
+const PAGES = ["prayer", "qibla", "mosques", "tasbih", "more", "names", "tracker", "month", "duas", "zakat"];
+const TAB_OF = { names: "more", tracker: "more", month: "more", duas: "more", zakat: "more" };
 let page = null;
 
 // ---------------- Routing ----------------
@@ -18,8 +20,9 @@ function route() {
   if (name === page) return;
   page = name;
   $$(".page").forEach((p) => { p.hidden = p.dataset.page !== name; });
+  const tab = TAB_OF[name] || name;
   $$(".tabbar a").forEach((a, i) => {
-    const on = a.dataset.tab === name;
+    const on = a.dataset.tab === tab;
     a.classList.toggle("active", on);
     if (on) { a.setAttribute("aria-current", "page"); $("#tabIndicator").style.transform = `translateX(${i * 100}%)`; }
     else a.removeAttribute("aria-current");
@@ -33,6 +36,20 @@ function renderPage(name) {
   if (name === "mosques") renderMosques();
   if (name === "tasbih") renderTasbih();
   if (name === "names") renderNames();
+  if (name === "more") renderMore();
+  if (name === "tracker") renderTracker();
+  if (name === "month") renderMonth();
+  if (name === "duas") renderDuas();
+  if (name === "zakat") renderZakat();
+}
+
+// ---------------- Minute adjustments ----------------
+const ADJ_KEYS = ["fajr", "sunrise", "dhuhr", "asr", "maghrib", "isha"];
+function renderAdj() {
+  $("#adjList").innerHTML = ADJ_KEYS.map((k) => `
+    <div class="adj-row"><span>${esc(t(k))}</span>
+      <div class="stepper"><button type="button" data-adj="${k}" data-d="-1" aria-label="−1">−</button><output>${state.adj[k] > 0 ? "+" : ""}${state.adj[k] || 0}</output><button type="button" data-adj="${k}" data-d="1" aria-label="+1">+</button></div>
+    </div>`).join("") + `<button type="button" class="btn ghost sm" id="adjReset">${esc(t("resetAdj"))}</button>`;
 }
 
 // ---------------- Language ----------------
@@ -221,15 +238,28 @@ function sky() {
 // ---------------- Init ----------------
 function init() {
   setLang(state.lang || detectLang());
-  initSheets(); initPrayer(); initQibla(); initMosques(); initTasbih(); initNames();
+  const openSettings = () => {
+    $("#notifyChk").checked = state.notify; $("#preChk").checked = state.pre; $("#soundChk").checked = state.sound;
+    renderAdj();
+    openSheet("#settingsSheet");
+  };
+  initSheets(); initPrayer(shareToday); initQibla(); initMosques(); initTasbih(); initNames(); initMore(openSettings);
   applyLang();
+  $("#adjList").addEventListener("click", (e) => {
+    if (e.target.closest("#adjReset")) { set({ adj: Object.fromEntries(ADJ_KEYS.map((k) => [k, 0])) }); }
+    else {
+      const b = e.target.closest("[data-adj]");
+      if (!b) return;
+      const v = Math.max(-30, Math.min(30, (state.adj[b.dataset.adj] || 0) + +b.dataset.d));
+      set({ adj: { ...state.adj, [b.dataset.adj]: v } });
+    }
+    renderAdj();
+    emit("settings");
+  });
 
   $("#langBtn").onclick = () => changeLang(LANGS[(LANGS.indexOf(getLang()) + 1) % LANGS.length]);
   $("#langSeg").onclick = (e) => { const b = e.target.closest("[data-lang]"); if (b) changeLang(b.dataset.lang); };
-  $("#settingsBtn").onclick = () => {
-    $("#notifyChk").checked = state.notify; $("#preChk").checked = state.pre; $("#soundChk").checked = state.sound;
-    openSheet("#settingsSheet");
-  };
+  $("#settingsBtn").onclick = openSettings;
   $("#locBtn").onclick = () => openSheet("#locSheet");
   $("#methodLine").onclick = () => $("#settingsBtn").click();
   $("#methodSel").onchange = (e) => { set({ method: e.target.value, asr: METHODS[e.target.value].asr }); $("#asrSel").value = state.asr; emit("settings"); };
@@ -241,11 +271,13 @@ function init() {
   $("#gpsBtn").onclick = () => locate(false);
   $("#citySearch").oninput = (e) => citySearch(e.target.value);
 
-  on("loc", () => renderPage(page));
-  on("locname", () => { if (page === "qibla") renderQibla(); });
-  on("settings", () => renderPrayer(true));
+  on("loc", () => { renderPrayer(true); renderPage(page); });
+  on("locname", () => { renderPrayer(true); if (page === "qibla") renderQibla(); if (page === "month") renderMonth(); });
+  on("settings", () => { renderPrayer(true); if (page === "month") renderMonth(); });
 
   addEventListener("hashchange", route);
+  // Prayer state drives the countdown, tab title and reminders on every page, so compute it up front.
+  renderPrayer(true);
   route();
 
   if (!state.loc) { set({ loc: { ...DEFAULT_LOC } }); locate(true); }

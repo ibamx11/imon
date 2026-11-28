@@ -2,7 +2,8 @@
 import { t, getLang, PRAYER_AR, HIJRI_MONTHS, HIJRI_MONTHS_AR } from "./i18n.js";
 import { prayerState, localDate } from "./praytimes.js";
 import { toHijri, upcomingEvents, eventFor, addDays } from "./hijri.js";
-import { state, loc, $, esc, fmtTime, fmtDate, fmtCountdown, toast } from "./store.js";
+import { state, loc, prayerOpts, $, esc, fmtTime, fmtDate, fmtCountdown, toast } from "./store.js";
+import { isDone, toggle, countDay, streak } from "./track.js";
 
 const ICONS = {
   fajr: '<path d="M3 18h18M6.5 14.5a5.5 5.5 0 0 1 11 0M12 4.5v3M5.3 8.3l1.6 1.6M18.7 8.3l-1.6 1.6M7 21.5h10"/>',
@@ -28,9 +29,9 @@ export function current() { return ps; }
 export function renderPrayer(force = false) {
   const L = loc();
   const now = new Date();
-  ps = prayerState(L, { method: state.method, asr: state.asr }, now);
+  ps = prayerState(L, prayerOpts(), now);
   const today = localDate(L.tz, 0, now);
-  const dayKey = `${today.y}-${today.m}-${today.d}|${state.method}|${state.asr}|${getLang()}|${L.lat},${L.lng}`;
+  const dayKey = `${today.y}-${today.m}-${today.d}|${state.method}|${state.asr}|${JSON.stringify(state.adj)}|${getLang()}|${L.lat},${L.lng}`;
   if (force || dayKey !== lastDayKey) {
     lastDayKey = dayKey;
     renderStatic(today);
@@ -44,7 +45,6 @@ function renderStatic(today) {
   $("#gDate").textContent = fmtDate(new Date(), { weekday: "long", day: "numeric", month: "long" });
   $("#hDate").textContent = hijriStr(h);
   $("#hDateAr").textContent = `${h.d} ${HIJRI_MONTHS_AR[h.m - 1]} ${h.y} هـ`;
-  $("#todayPill").textContent = fmtDate(new Date(), { day: "numeric", month: "short" });
   $("#methodLine").textContent = `${t("m_" + state.method)} · ${t("asr")}: ${state.asr === "hanafi" ? t("hanafi").split(" (")[0] : t("standard").split(" (")[0]}`;
 
   // Times list
@@ -54,13 +54,24 @@ function renderStatic(today) {
       <span class="ico"><svg viewBox="0 0 24 24">${ICONS[k]}</svg></span>
       <span class="nm"><b>${esc(pname(k, today))}</b><small dir="rtl">${PRAYER_AR[k]}</small></span>
       <span class="tm">${fmtTime(ps.today[k], L.tz)}</span>
+      ${k === "sunrise" ? "<span></span>" : `<button type="button" class="chk${isDone(today, k) ? " on" : ""}" data-chk="${k}" aria-pressed="${isDone(today, k)}" title="${esc(t("markPrayed"))}" aria-label="${esc(t("markPrayed"))}: ${esc(pname(k, today))}"><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9"/></svg></button>`}
     </li>`).join("");
+  curToday = today;
+  renderProgress();
 
   renderSunArc();
   renderRamadan(today, h);
   renderEvents(today);
   if (!cal) cal = { y: today.y, m: today.m };
   renderCalendar(today);
+}
+
+let curToday = null;
+function renderProgress() {
+  if (!curToday) return;
+  const n = countDay(curToday), s = streak(curToday);
+  $("#todayPill").textContent = n === 5 ? `✓ 5/5${s > 1 ? " · 🔥" + s : ""}` : t("todayDone", { n });
+  $("#todayPill").classList.toggle("done", n === 5);
 }
 
 export function tick(now = new Date()) {
@@ -70,6 +81,7 @@ export function tick(now = new Date()) {
   const { next, prev } = ps;
   const span = next.time - prev.time;
   const left = next.time - now;
+  document.title = `${t(next.key)} −${fmtCountdown(left).replace(/^00:/, "")} · Imon`;
   const prog = Math.min(1, Math.max(0, 1 - left / span));
   const nextDay = localDate(L.tz, next.day);
   $("#nextName").textContent = pname(next.key, nextDay);
@@ -87,6 +99,8 @@ export function tick(now = new Date()) {
     li.classList.toggle("past", tm <= now && !(k === cur && prev.day === 0));
     li.classList.toggle("current", k === cur && cur !== "sunrise" && prev.day === 0);
     li.classList.toggle("next", k === next.key && next.day === 0);
+    const chk = li.querySelector(".chk");
+    if (chk) chk.disabled = tm > now && !chk.classList.contains("on"); // can't mark a prayer whose time hasn't come
   });
   // Iftar countdown inside Ramadan card
   const ic = $("#iftarCountdown");
@@ -208,7 +222,18 @@ function renderCalendar(today) {
   };
 }
 
-export function initPrayer() {
+export function initPrayer(onShare) {
+  $("#timesList").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-chk]");
+    if (!b || !curToday) return;
+    const on = toggle(curToday, b.dataset.chk);
+    b.classList.toggle("on", on);
+    b.setAttribute("aria-pressed", String(on));
+    if (navigator.vibrate) navigator.vibrate(on ? 15 : 8);
+    renderProgress();
+    if (on && countDay(curToday) === 5) toast(t("allDone"));
+  });
+  $("#shareTimes").onclick = onShare;
   $("#calPrev").onclick = () => { cal.m--; if (cal.m < 1) { cal.m = 12; cal.y--; } renderCalendar(localDate(loc().tz)); };
   $("#calNext").onclick = () => { cal.m++; if (cal.m > 12) { cal.m = 1; cal.y++; } renderCalendar(localDate(loc().tz)); };
 }

@@ -11,6 +11,7 @@ const DEFAULTS = {
   sound: true,
   loc: null, // {lat, lng, name, tz, source: "gps"|"city"|"default"}
   radius: 3000,
+  adj: { fajr: 0, sunrise: 0, dhuhr: 0, asr: 0, maghrib: 0, isha: 0 },
 };
 export const DEFAULT_LOC = { lat: 41.2995, lng: 69.2401, name: "Toshkent", tz: "Asia/Tashkent", source: "default" };
 
@@ -26,6 +27,14 @@ export function emit(evt, data) { (subs[evt] || []).forEach((fn) => { try { fn(d
 export function set(patch, evt) { Object.assign(state, patch); save(); if (evt) emit(evt); }
 
 export const loc = () => state.loc || DEFAULT_LOC;
+export const prayerOpts = () => ({ method: state.method, asr: state.asr, adj: state.adj });
+
+export async function shareText(title, text) {
+  try {
+    if (navigator.share) { await navigator.share({ title, text }); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(text); toast(t("copied")); } catch {}
+}
 
 // ---- DOM helpers ----
 export const $ = (s, r = document) => r.querySelector(s);

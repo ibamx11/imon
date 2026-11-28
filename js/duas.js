@@ -1,0 +1,145 @@
+// Well-known authentic supplications with sources. {id, cat, ar, tr, src, title:{uz,ru,en}, mean:{uz,ru,en}}
+export const DUAS = [
+  {
+    id: "wake", cat: "daily", src: "Bukhari",
+    ar: "الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",
+    tr: "Alhamdu lillahil-lazi ahyana ba'da ma amatana wa ilayhin-nushur",
+    title: { uz: "Uyg'onganda", ru: "При пробуждении", en: "On waking up" },
+    mean: {
+      uz: "Bizni o'ldirganidan (uxlatganidan) so'ng tiriltirgan Allohga hamd bo'lsin. Qaytish Uning huzuriga.",
+      ru: "Хвала Аллаху, который оживил нас после того, как умертвил, и к Нему — воскрешение.",
+      en: "All praise is for Allah who gave us life after having taken it from us, and unto Him is the resurrection.",
+    },
+  },
+  {
+    id: "sleep", cat: "daily", src: "Bukhari",
+    ar: "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+    tr: "Bismika Allahumma amutu wa ahya",
+    title: { uz: "Uxlashdan oldin", ru: "Перед сном", en: "Before sleeping" },
+    mean: { uz: "Allohim, Sening isming bilan o'laman va tirilaman.", ru: "С Твоим именем, о Аллах, я умираю и оживаю.", en: "In Your name, O Allah, I die and I live." },
+  },
+  {
+    id: "leave", cat: "daily", src: "Abu Dawud, Tirmidhi",
+    ar: "بِسْمِ اللَّهِ، تَوَكَّلْتُ عَلَى اللَّهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+    tr: "Bismillah, tawakkaltu 'alallah, wa la hawla wa la quwwata illa billah",
+    title: { uz: "Uydan chiqishda", ru: "Выходя из дома", en: "Leaving home" },
+    mean: {
+      uz: "Alloh nomi bilan. Allohga tavakkal qildim. Kuch-quvvat faqat Allohdandir.",
+      ru: "С именем Аллаха, уповаю на Аллаха, нет силы и мощи, кроме как у Аллаха.",
+      en: "In the name of Allah, I rely upon Allah; there is no might nor power except with Allah.",
+    },
+  },
+  {
+    id: "eat", cat: "daily", src: "Abu Dawud, Tirmidhi",
+    ar: "بِسْمِ اللَّهِ",
+    tr: "Bismillah (unutilsa: Bismillahi awwalahu wa akhirahu)",
+    title: { uz: "Ovqatdan oldin", ru: "Перед едой", en: "Before eating" },
+    mean: {
+      uz: "Alloh nomi bilan. Boshida aytish unutilsa: «Bismillahi avvalahu va oxirahu» — boshida ham, oxirida ham Alloh nomi bilan.",
+      ru: "С именем Аллаха. Если забыли в начале: «Бисмилляхи аввалаху ва ахираху» — с именем Аллаха в начале и в конце.",
+      en: "In the name of Allah. If you forgot at the start: “Bismillahi awwalahu wa akhirahu” — in the name of Allah at its beginning and end.",
+    },
+  },
+  {
+    id: "ate", cat: "daily", src: "Abu Dawud, Tirmidhi",
+    ar: "الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنِي هَذَا، وَرَزَقَنِيهِ مِنْ غَيْرِ حَوْلٍ مِنِّي وَلَا قُوَّةٍ",
+    tr: "Alhamdu lillahil-lazi at'amani haza wa razaqanihi min ghayri hawlin minni wa la quwwah",
+    title: { uz: "Ovqatdan so'ng", ru: "После еды", en: "After eating" },
+    mean: {
+      uz: "Menga buni yedirgan va mening kuch-quvvatimsiz rizq qilib bergan Allohga hamd bo'lsin.",
+      ru: "Хвала Аллаху, который накормил меня этим и наделил этим без какой-либо силы и мощи с моей стороны.",
+      en: "Praise be to Allah who fed me this and provided it for me without any might or power on my part.",
+    },
+  },
+  {
+    id: "toilet", cat: "daily", src: "Bukhari, Muslim",
+    ar: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ",
+    tr: "Allahumma inni a'uzu bika minal-khubusi wal-khaba'is",
+    title: { uz: "Hojatxonaga kirishdan oldin", ru: "Перед входом в туалет", en: "Before entering the toilet" },
+    mean: {
+      uz: "Allohim, erkak va urg'ochi shaytonlarning yomonligidan Sendan panoh so'rayman.",
+      ru: "О Аллах, прибегаю к Тебе от злых духов мужского и женского пола.",
+      en: "O Allah, I seek refuge with You from male and female evil spirits.",
+    },
+  },
+  {
+    id: "travel", cat: "daily", src: "Qur'on 43:13–14",
+    ar: "سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ",
+    tr: "Subhanallazi sakhkhara lana haza wa ma kunna lahu muqrinin, wa inna ila rabbina lamunqalibun",
+    title: { uz: "Ulovga minganda", ru: "Садясь в транспорт", en: "When riding / travelling" },
+    mean: {
+      uz: "Buni bizga bo'ysundirib qo'ygan Zot pokdir, biz bunga qodir emas edik. Albatta, biz Robbimizga qaytuvchimiz.",
+      ru: "Пречист Тот, кто подчинил нам это, ведь сами мы не смогли бы этого сделать. И, воистину, мы вернёмся к нашему Господу.",
+      en: "Glory be to Him who has subjected this to us, for we could never have done it ourselves. And surely to our Lord we shall return.",
+    },
+  },
+  {
+    id: "iftar", cat: "daily", src: "Abu Dawud",
+    ar: "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+    tr: "Zahabaz-zama'u wabtallatil-'uruqu wa sabatal-ajru in sha Allah",
+    title: { uz: "Iftorlikda", ru: "При разговении (ифтар)", en: "Breaking the fast" },
+    mean: {
+      uz: "Chanqoq ketdi, tomirlar namlandi va ajr sobit bo'ldi, inshaalloh.",
+      ru: "Ушла жажда, увлажнились жилы, и награда утвердилась, если пожелает Аллах.",
+      en: "Thirst is gone, the veins are moistened, and the reward is assured, if Allah wills.",
+    },
+  },
+  {
+    id: "mosqueIn", cat: "prayer", src: "Muslim",
+    ar: "اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",
+    tr: "Allahummaftah li abwaba rahmatik",
+    title: { uz: "Masjidga kirishda", ru: "Входя в мечеть", en: "Entering the mosque" },
+    mean: { uz: "Allohim, menga rahmating eshiklarini och.", ru: "О Аллах, открой мне врата Твоей милости.", en: "O Allah, open for me the gates of Your mercy." },
+  },
+  {
+    id: "mosqueOut", cat: "prayer", src: "Muslim",
+    ar: "اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنْ فَضْلِكَ",
+    tr: "Allahumma inni as'aluka min fadlik",
+    title: { uz: "Masjiddan chiqishda", ru: "Выходя из мечети", en: "Leaving the mosque" },
+    mean: { uz: "Allohim, Sendan fazlingni so'rayman.", ru: "О Аллах, прошу у Тебя Твоей щедрости.", en: "O Allah, I ask You of Your bounty." },
+  },
+  {
+    id: "afterSalah", cat: "prayer", src: "Muslim",
+    ar: "اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+    tr: "Allahumma antas-salamu wa minkas-salam, tabarakta ya zal-jalali wal-ikram",
+    title: { uz: "Namozdan so'ng", ru: "После намаза", en: "After the prayer" },
+    mean: {
+      uz: "Allohim, Sen Salomsan va tinchlik Sendandir. Ey ulug'lik va karam sohibi, Sen barakotlisan.",
+      ru: "О Аллах, Ты — Мир, и от Тебя мир. Благословен Ты, о Обладатель величия и щедрости.",
+      en: "O Allah, You are Peace and from You comes peace. Blessed are You, O Possessor of majesty and honour.",
+    },
+  },
+  {
+    id: "sayyid", cat: "prayer", src: "Bukhari",
+    ar: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ",
+    tr: "Allahumma anta rabbi, la ilaha illa ant, khalaqtani wa ana 'abduk, wa ana 'ala 'ahdika wa wa'dika mastata't, a'uzu bika min sharri ma sana't, abu'u laka bi ni'matika 'alayya, wa abu'u bi zanbi faghfir li, fa innahu la yaghfiruz-zunuba illa ant",
+    title: { uz: "Sayyidul istig'for", ru: "Сайид аль-истигфар", en: "Sayyid al-Istighfar" },
+    mean: {
+      uz: "Allohim, Sen mening Robbimsan, Sendan o'zga iloh yo'q. Meni Sen yaratding, men Sening bandangman. Qodir bo'lganimcha Senga bergan ahd va va'damdaman. Qilgan ishlarimning yomonligidan Sendan panoh so'rayman. Menga bergan ne'matingni e'tirof etaman, gunohimni ham e'tirof etaman. Meni mag'firat qil, chunki gunohlarni Sendan boshqa hech kim kechirmaydi.",
+      ru: "О Аллах, Ты — мой Господь, нет божества, кроме Тебя. Ты сотворил меня, а я — Твой раб, и я верен договору с Тобой и обещанию Тебе, пока у меня есть силы. Прибегаю к Тебе от зла того, что я сделал. Признаю милость Твою ко мне и признаю свой грех. Прости же меня, ведь никто не прощает грехов, кроме Тебя.",
+      en: "O Allah, You are my Lord, there is no god but You. You created me and I am Your servant, and I keep Your covenant and promise as best I can. I seek refuge in You from the evil of what I have done. I acknowledge Your favour upon me and I acknowledge my sin, so forgive me, for none forgives sins but You.",
+    },
+  },
+  {
+    id: "kursi", cat: "quran", src: "Qur'on 2:255",
+    ar: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+    tr: "Allahu la ilaha illa huwal-hayyul-qayyum, la ta'khuzuhu sinatun wa la nawm, lahu ma fis-samawati wa ma fil-ard, man zallazi yashfa'u 'indahu illa bi iznih, ya'lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bi shay'im-min 'ilmihi illa bima sha', wasi'a kursiyyuhus-samawati wal-ard, wa la ya'uduhu hifzuhuma, wa huwal-'aliyyul-'azim",
+    title: { uz: "Oyatal Kursiy", ru: "Аят аль-Курси", en: "Ayat al-Kursi" },
+    mean: {
+      uz: "Alloh — Undan o'zga iloh yo'q. U tirik va abadiy turuvchidir. Uni mudroq ham, uyqu ham tutmas. Osmonlardagi va yerdagi narsalar Unikidir. Uning iznisiz huzurida kim shafoat qila oladi? U ularning oldilaridagi va ortlaridagi narsalarni biladi. Ular Uning ilmidan faqat U xohlagan narsanigina biladilar. Uning Kursiysi osmonlar va yerni qamrab olgan. Ularni saqlash Uni toliqtirmas. U Oliy va Buyukdir.",
+      ru: "Аллах — нет божества, кроме Него, Живого, Поддерживающего жизнь. Им не овладевают ни дремота, ни сон. Ему принадлежит то, что на небесах, и то, что на земле. Кто станет заступаться перед Ним без Его дозволения? Он знает их прошлое и будущее, а они постигают из Его знания лишь то, что Он пожелает. Его Престол объемлет небеса и землю, и не тяготит Его оберегание их. Он — Возвышенный, Великий.",
+      en: "Allah — there is no god except Him, the Ever-Living, the Sustainer of all. Neither drowsiness nor sleep overtakes Him. To Him belongs whatever is in the heavens and the earth. Who could intercede with Him except by His permission? He knows what is before them and what is behind them, and they encompass nothing of His knowledge except what He wills. His Kursi extends over the heavens and the earth, and preserving them does not tire Him. He is the Most High, the Most Great.",
+    },
+  },
+  {
+    id: "rabbana", cat: "quran", src: "Qur'on 2:201",
+    ar: "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    tr: "Rabbana atina fid-dunya hasanatan wa fil-akhirati hasanatan wa qina 'azaban-nar",
+    title: { uz: "Ikki dunyo yaxshiligi", ru: "О благе обоих миров", en: "For good in both worlds" },
+    mean: {
+      uz: "Robbimiz, bizga bu dunyoda ham yaxshilik, oxiratda ham yaxshilik ber va bizni do'zax azobidan saqla.",
+      ru: "Господь наш! Даруй нам в этом мире добро и в Последней жизни добро и защити нас от мучений в Огне.",
+      en: "Our Lord, give us good in this world and good in the Hereafter, and protect us from the punishment of the Fire.",
+    },
+  },
+];

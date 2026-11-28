@@ -1,10 +1,11 @@
 // Imon service worker: app shell works offline (prayer times, qibla, tasbih, names are computed locally).
-const CACHE = "imon-v1";
+const CACHE = "imon-v2";
 const SHELL = [
   "/", "/index.html", "/css/style.css", "/manifest.webmanifest",
   "/icons/icon.svg", "/icons/icon-192.png", "/icons/icon-512.png",
   "/js/app.js", "/js/i18n.js", "/js/store.js", "/js/praytimes.js", "/js/hijri.js", "/js/data.js",
   "/js/prayer.js", "/js/qibla.js", "/js/mosques.js", "/js/tasbih.js", "/js/names.js", "/js/sheets.js",
+  "/js/i18n-extra.js", "/js/duas.js", "/js/track.js", "/js/more.js",
 ];
 const CDN = ["cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com"];
 

@@ -103,7 +103,8 @@ export function computeTimes(date, lat, lng, opts = {}) {
 
   const base = Date.UTC(date.y, date.m - 1, date.d);
   const out = {};
-  for (const k of [...PRAYERS, "sunset"]) out[k] = new Date(base + Math.round(tm[k] * 3600) * 1000);
+  const adj = opts.adj || {};
+  for (const k of [...PRAYERS, "sunset"]) out[k] = new Date(base + Math.round(tm[k] * 3600 + (adj[k] || 0) * 60) * 1000);
   return out;
 }
 

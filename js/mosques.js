@@ -67,7 +67,7 @@ function renderList() {
   ul.innerHTML = items.slice(0, 60).map((m, i) => `
     <li data-id="${m.id}" style="animation-delay:${Math.min(i, 12) * 0.04}s">
       <span class="m-ico">${MOSQUE_SVG}</span>
-      <span class="m-body"><b>${esc(m.name)}</b><small>${esc(m.addr || t("walk", { n: Math.max(1, Math.round(m.dist * 1000 / 80)) }))}</small></span>
+      <span class="m-body"><b>${esc(m.name)}</b><small>${esc(m.addr || fmtDist(m.dist))}</small></span>
       <span class="m-dist"><b>${fmtDist(m.dist)}</b><small class="muted">${m.dist < 3 ? esc(t("walk", { n: Math.max(1, Math.round(m.dist * 1000 / 80)) })) : ""}</small></span>
       <span class="m-actions">${routeLinks(m)}</span>
     </li>`).join("");
